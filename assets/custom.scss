@@ -1,63 +1,422 @@
-/* ==========================================================================
-   Custom Styles for Hugo Apéro Theme
-   ========================================================================== */
+@import "chroma-cloud";
 
-/* -------------------------------------------------------------------------
-   Epigraph - Styled blockquote for opening quotes
-   ------------------------------------------------------------------------- */
+:root {
+  --ground: #f6f8f8;
+  --ink: #3c4654;
+  --muted: #4e5966;
+  --code: #eef2f3;
+  --rule: #d5dcde;
+  --violet: #6d5cae;
+  --mint: #8fbfb0;
+  --rose: #e0b0c0;
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --ground: #1b2126;
+  --ink: #d5dce2;
+  --muted: #a8b2bb;
+  --code: #242b31;
+  --rule: #3d474f;
+  --violet: #c4b6e8;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ground);
+  color: var(--ink);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--ink);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.headroom {
+  background-color: var(--ground);
+  opacity: 1;
+}
+
+html[data-theme="dark"] .bg-custom-site-bg-color,
+html[data-theme="dark"] .headroom,
+html[data-theme="dark"] body {
+  background-color: var(--ground);
+}
+
+html[data-theme="dark"] .custom-text-color,
+html[data-theme="dark"] .custom-headline-color,
+html[data-theme="dark"] .custom-heading-color,
+html[data-theme="dark"] .custom-body-link-color,
+html[data-theme="dark"] .custom-nav-link-color,
+html[data-theme="dark"] .custom-sidebar-text-color,
+html[data-theme="dark"] .custom-sidebar-link-color,
+html[data-theme="dark"] .f-headline,
+html[data-theme="dark"] .f-subheadline,
+html[data-theme="dark"] .f-subheadline-ns,
+html[data-theme="dark"] .f-subheadline-m,
+html[data-theme="dark"] .f-subheadline-l,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] .site-brand,
+html[data-theme="dark"] .site-links a {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .custom-footer-text-color {
+  color: var(--muted);
+}
+
+::selection {
+  background: #e4dcf2;
+  color: #3c4654;
+}
+
+html[data-theme="dark"] ::selection {
+  background: #3a3358;
+  color: #d5dce2;
+}
+
+.cloud-edge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  display: flex;
+  height: 3px;
+  pointer-events: none;
+}
+
+.cloud-edge span { flex: 1 1 0; }
+.cloud-edge span:nth-child(1) { background: var(--mint); }
+.cloud-edge span:nth-child(2) { background: var(--rose); }
+.cloud-edge span:nth-child(3) { background: var(--violet); }
+
+.site-header,
+.site-footer,
+.page-main a:not(.link),
+.site-links a,
+.site-brand {
+  color: var(--ink);
+}
+
+.site-footer,
+.site-footer a,
+.post-date,
+.post-subtitle {
+  color: var(--muted);
+}
+
+.site-links a.active {
+  box-shadow: inset 0 -1px 0 var(--violet);
+}
+
+.theme-toggle {
+  margin-left: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.theme-toggle:focus-visible,
+.code-toggle:focus-visible {
+  outline: 1px solid var(--violet);
+  outline-offset: 2px;
+}
+
+.home h1 {
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.home h2,
+.blog-intro h1,
+.blog-intro h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  text-align: left;
+}
+
+.home .action {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--violet);
+  text-underline-offset: 0.15em;
+}
+
+.blog-intro p,
+.blog-intro p.tc {
+  text-align: left;
+  color: var(--muted);
+}
+
+.anchor-symbol {
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: -0.1em;
+}
+
+.anchor-symbol path:first-child {
+  fill: none;
+}
+
+.post-body h2 > a,
+.post-body h3 > a,
+.page-body h2 > a,
+.page-body h3 > a {
+  color: var(--muted);
+  margin-left: 0.3rem;
+}
+
+.post-header h1 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.post-date {
+  font-size: 0.8125rem;
+  margin: 0.35rem 0 0;
+}
+
+.post-body,
+.page-body {
+  font-size: 1rem;
+  max-width: 66ch;
+}
+
+.post-body > p,
+.page-body > p,
+.post-body li,
+.page-body li {
+  font-size: 1rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.post-body h2,
+.page-body h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 2rem 0 0.65rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--violet);
+  display: inline-block;
+}
+
+.post-body h3,
+.page-body h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 1.4rem 0 0.5rem;
+  text-transform: none;
+  letter-spacing: 0;
+  border: 0;
+}
+
+.post-body h4,
+.page-body h4 {
+  font-size: 1rem;
+  margin: 1.2rem 0 0.4rem;
+}
+
+.post-body a:not(.link),
+.page-body a:not(.link) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 0.08em;
+  text-decoration-color: var(--violet);
+}
+
+.post-body a:not(.link):hover,
+.page-body a:not(.link):hover {
+  text-decoration-color: var(--ink);
+}
+
+.post-body blockquote,
+.page-body blockquote {
+  margin: 1.75rem 0;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.post-body p code,
+.post-body li code,
+.page-body p code,
+.page-body li code {
+  background: var(--code);
+  color: var(--ink);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.05em 0.3em;
+}
+
+.highlight {
+  margin: 1rem 0 0.5rem;
+  max-width: 100%;
+}
+
+html[data-theme="light"] .chroma,
+html[data-theme="dark"] .chroma,
+.highlight pre {
+  background: var(--code);
+  color: var(--ink);
+  border: 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+
+.highlight.is-collapsible pre {
+  overflow: hidden;
+  transition: max-height 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .highlight.is-collapsible pre {
+    transition: none;
+  }
+}
+
+.code-toggle {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+}
+
+.post-body img,
+.page-body img,
+.post-body video,
+.page-body video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.post-body p:has(> img:only-child) + p:has(> em:only-child),
+.page-body p:has(> img:only-child) + p:has(> em:only-child) {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.post-body p:has(> img:only-child) + p:has(> em:only-child) em,
+.page-body p:has(> img:only-child) + p:has(> em:only-child) em {
+  font-style: normal;
+}
+
+.post-body figcaption,
+.page-body figcaption,
+.d3-chart figcaption {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-align: left;
+}
+
+.post-body table,
+.page-body table {
+  border-color: var(--rule);
+  color: var(--ink);
+}
+
+.post-body th,
+.post-body td,
+.page-body th,
+.page-body td {
+  border-color: var(--rule);
+}
+
+.post-body details,
+.page-body details {
+  margin-top: 2.5rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.post-body details summary,
+.page-body details summary {
+  cursor: pointer;
+  color: var(--ink);
+}
+
 .epigraph {
-  margin: 3rem 0;
-  padding: 1.5rem 2rem;
-  border-left: 3px solid var(--border-color, #e5e2d8);
-  font-style: italic;
+  margin: 2rem 0;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  font-style: normal;
 }
 
 .epigraph p {
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   line-height: 1.6;
-  margin: 0 0 1rem 0;
+  margin: 0 0 0.75rem;
 }
 
-.epigraph footer {
-  font-style: normal;
-  font-size: 0.875rem;
-  color: var(--text-secondary, #555);
-}
-
+.epigraph footer,
 .epigraph-author {
-  font-weight: 600;
+  font-style: normal;
+  font-size: 0.8125rem;
+  color: var(--muted);
 }
 
-.epigraph-title {
-  font-style: italic;
-}
-
-/* -------------------------------------------------------------------------
-   Marginalia - Side annotations for wide layouts
-   ------------------------------------------------------------------------- */
 .marginalia {
   display: block;
   float: right;
   clear: right;
-  margin: 0 -15% 1rem 2rem;
-  width: 30%;
-  padding: 0.75rem 1rem;
-  font-size: 0.875rem;
+  margin: 0.25rem 0 1rem 1.5rem;
+  width: 32%;
+  padding: 0;
+  font-size: 0.8125rem;
   line-height: 1.5;
-  color: var(--text-secondary, #555);
-  border-left: 2px solid var(--accent-color, #b45309);
-  background: var(--bg-subtle, #f5f3ed);
+  color: var(--muted);
+  background: transparent;
+  border: 0;
 }
 
 .marginalia-indicator {
-  display: block;
-  font-size: 1rem;
-  color: var(--accent-color, #b45309);
-  margin-bottom: 0.25rem;
-}
-
-.marginalia-content p {
-  margin: 0;
+  display: none;
 }
 
 @media screen and (max-width: 768px) {
@@ -68,92 +427,38 @@
   }
 }
 
-/* -------------------------------------------------------------------------
-   Newthought - Small caps styling
-   ------------------------------------------------------------------------- */
 .newthought {
   font-variant: small-caps;
-  font-size: 1.1em;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
-/* -------------------------------------------------------------------------
-   Fullwidth - Full-width content wrapper
-   ------------------------------------------------------------------------- */
 .fullwidth {
-  width: 100vw;
-  max-width: 100vw;
-  margin-left: calc(-50vw + 50%);
-  padding: 0 1rem;
+  width: 100%;
+  max-width: 100%;
+  margin-left: 0;
+  padding: 0;
 }
 
-@media screen and (max-width: 768px) {
-  .fullwidth {
-    width: 100%;
-    margin-left: 0;
-  }
-}
-
-/* -------------------------------------------------------------------------
-   D3 Charts
-   ------------------------------------------------------------------------- */
-.d3-chart {
-  margin: 2rem 0;
-}
+.d3-chart { margin: 1.5rem 0; }
 
 .d3-container {
-  background: var(--bg-subtle, #f5f3ed);
-  border-radius: 4px;
+  background: var(--code);
   overflow-x: auto;
 }
 
-.d3-chart figcaption {
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--text-secondary, #555);
-  text-align: center;
-}
-
-/* -------------------------------------------------------------------------
-   Math - KaTeX display blocks
-   ------------------------------------------------------------------------- */
 .math-display {
   overflow-x: auto;
-  margin: 1.5rem 0;
-  padding: 1rem;
+  margin: 1.25rem 0;
+  color: var(--ink);
 }
 
-.math-inline {
-  display: inline;
+.katex { color: var(--ink); }
+
+.blog-content article {
+  border-color: var(--rule);
 }
 
-/* -------------------------------------------------------------------------
-   Code blocks - Enhanced readability
-   ------------------------------------------------------------------------- */
-.post-body pre,
-.page-body pre {
-  border-radius: 6px;
-  padding: 1rem;
-}
-
-/* Smooth scrolling for anchor links */
-html {
-  scroll-behavior: smooth;
-}
-
-/* -------------------------------------------------------------------------
-   Post content link underlines
-   ------------------------------------------------------------------------- */
-.post-body a:not(.link),
-.page-body a:not(.link) {
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-  text-decoration-thickness: 0.08em;
-  text-decoration-color: rgba(0, 0, 0, 0.3);
-}
-
-.post-body a:not(.link):hover,
-.page-body a:not(.link):hover {
-  text-decoration-color: currentColor;
+.blog-content img {
+  background: #f7f8f8;
 }

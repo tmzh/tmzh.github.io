@@ -1,0 +1,2 @@
+{{- /* Keep author-supplied data URIs, which the default renderer replaces with #ZgotmplZ. */ -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>

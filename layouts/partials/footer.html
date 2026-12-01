@@ -1,0 +1,87 @@
+<footer class="site-footer pv4 bt b--transparent ph5" role="contentinfo">
+  <nav class="db dt-l w-100">
+    <p class="site-copyright f7 db dtc-l v-mid w-100 w-33-l tc tl-l pv2 pv0-l mv0 lh-copy">
+      {{ if ne site.Copyright "" }}{{ site.Copyright | safeHTML }}{{ else }}&copy; {{ now.Format "2006"}}{{ if site.Params.orgName }} {{ site.Params.orgName }}{{ end }}{{ if site.Params.orgLocal }}, {{ site.Params.orgLocal }}{{ end }}{{ end }}
+      <span class="middot-divider"></span>
+      Made with <span xmlns:dct="http://purl.org/dc/terms/" property="dct:title"><a xmlns:dct="http://purl.org/dc/terms/" href="https://github.com/hugo-apero/" rel="dct:source">Hugo Apéro</a></span>.
+      <br />
+      {{ partial "shared/attribution.html" }}
+    </p>
+    {{ if and (not .IsHome) (site.Params.socialInFooter) }}
+    <div class="site-social-links db dtc-l v-mid w-100 w-33-l tc pv2 pv0-l mv0">
+      {{ partial "shared/social-links.html" . }}
+    </div>
+    {{ end }}
+    <div class="site-links f6 db dtc-l v-mid w-100 w-67-l tc tr-l pv2 pv0-l mv0">
+      {{ range site.Menus.footer }}
+      <a class="dib pv1 ph2 link" href="{{ .URL }}" title="{{ .Title }}">{{ .Name }}</a>
+      {{ end }}
+    </div>
+  </nav>
+  {{ with site.Params.math }}
+    {{ partial "shared/math-preprocess.html" }}
+  {{ with .renderer }}
+    {{ if eq . "mathjax" }}
+      {{ partial "shared/math-render-mathjax.html" }}
+    {{ end }}
+    {{ if eq . "katex" }}
+      {{ partial "shared/math-render-katex.html" }}
+    {{ end }}
+  {{ end }}
+  {{ end }}
+</footer>
+<script>
+(function () {
+  var root = document.documentElement;
+  function current() {
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+  function paintToggle() {
+    var button = document.getElementById("theme-toggle");
+    if (!button) return;
+    var dark = current() === "dark";
+    button.textContent = dark ? "Light theme" : "Dark theme";
+    button.setAttribute("aria-pressed", dark ? "true" : "false");
+    button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  }
+  paintToggle();
+  var toggle = document.getElementById("theme-toggle");
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var next = current() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("cloud-edge-theme", next); } catch (e) {}
+      paintToggle();
+    });
+  }
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".highlight").forEach(function (block) {
+    var pre = block.querySelector("pre");
+    if (!pre) return;
+    var text = pre.innerText.replace(/\n$/, "");
+    var count = text.split("\n").length;
+    if (count <= 12) return;
+    var shown = 8;
+    var hidden = count - shown;
+    var style = window.getComputedStyle(pre);
+    var line = parseFloat(style.lineHeight);
+    if (!line || line < 8) line = 20;
+    var pad = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+    var collapsedHeight = Math.round(line * shown + pad);
+    block.classList.add("is-collapsible", "is-collapsed");
+    pre.style.maxHeight = collapsedHeight + "px";
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "code-toggle";
+    button.textContent = "Show " + hidden + " more lines";
+    button.addEventListener("click", function () {
+      var collapsed = block.classList.toggle("is-collapsed");
+      if (reduce) pre.style.transition = "none";
+      pre.style.maxHeight = collapsed ? collapsedHeight + "px" : pre.scrollHeight + "px";
+      button.textContent = collapsed ? "Show " + hidden + " more lines" : "Collapse listing";
+    });
+    block.appendChild(button);
+  });
+})();
+</script>

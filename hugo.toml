@@ -29,22 +29,22 @@ enableEmoji = true
   orgName = 'tmzh'
   orgLocal = ''
   description = 'Ars Longa, Vita Brevis — Code and thought are a false dichotomy: both are an ephemeral dance of electrons.'
-  favicon = '/images/favicon.ico'
+  favicon = '/img/favicon.ico'
   logo = ''
   mainSections = ['post']
-  navallcaps = true
+  navallcaps = false
   socialInHeader = false
   socialInFooter = true
   sharing_image = ''
   twitter = 'tmzh_'
 
-  # Color theme: peach (warm, content-first — matches docs site)
-  theme = 'peach'
-  custom_theme = ''
+  # Cloud Edge. Hex file is assets/cloud-edge-hex.scss. Dark values are in assets/custom.scss.
+  theme = ''
+  custom_theme = 'cloud-edge-hex'
 
-  # Fonts (match docs site: Commissioner body, Fraunces headings)
-  customtextFontFamily = 'Commissioner'
-  customheadingFontFamily = 'Fraunces'
+  # One humanist sans for text and headings. Atkinson is already shipped with the theme and has a real bold.
+  customtextFontFamily = 'Atkinson Hyperlegible'
+  customheadingFontFamily = 'Atkinson Hyperlegible'
   textFontFamily = 'sans-serif'
   headingFontFamily = 'sans-serif'
 
