@@ -293,8 +293,9 @@ html[data-theme="dark"] .chroma,
   line-height: 1.55;
 }
 
-.highlight.is-collapsible pre {
-  overflow: hidden;
+.highlight.is-collapsible > pre {
+  overflow-x: auto;
+  overflow-y: hidden;
   transition: max-height 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 

@@ -57,18 +57,29 @@
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll(".highlight").forEach(function (block) {
-    var pre = block.querySelector("pre");
+    var pre = block.querySelector(":scope > pre");
     if (!pre) return;
-    var text = pre.innerText.replace(/\n$/, "");
-    var count = text.split("\n").length;
+    var codeColumn = pre.querySelector(".lntd:last-child");
+    var lines = (codeColumn || pre).querySelectorAll(".line");
+    var count = lines.length;
+    if (!count) {
+      count = pre.innerText.replace(/\n$/, "").split("\n").length;
+    }
     if (count <= 12) return;
     var shown = 8;
     var hidden = count - shown;
-    var style = window.getComputedStyle(pre);
-    var line = parseFloat(style.lineHeight);
-    if (!line || line < 8) line = 20;
-    var pad = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-    var collapsedHeight = Math.round(line * shown + pad);
+    var collapsedHeight;
+    if (lines.length >= shown) {
+      var top = pre.getBoundingClientRect().top;
+      collapsedHeight = Math.ceil(lines[shown - 1].getBoundingClientRect().bottom - top);
+    } else {
+      var style = window.getComputedStyle(pre);
+      var line = parseFloat(style.lineHeight);
+      if (!line || line < 8) line = 20;
+      var pad = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      collapsedHeight = Math.round(line * shown + pad);
+    }
+    if (pre.scrollHeight <= collapsedHeight + 1) return;
     block.classList.add("is-collapsible", "is-collapsed");
     pre.style.maxHeight = collapsedHeight + "px";
     var button = document.createElement("button");
