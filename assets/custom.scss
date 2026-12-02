@@ -89,7 +89,7 @@ html[data-theme="dark"] ::selection {
   color: #c9d2d8;
 }
 
-html[data-theme="dark"] :is(h1, .home h1, .blog-intro h1, .post-header h1) {
+html[data-theme="dark"] :is(.home h1, .blog-intro h1, .post-header h1) {
   font-weight: 400;
 }
 
@@ -184,6 +184,10 @@ html[data-theme="dark"] .theme-icon-sun { display: block; }
   font-style: normal;
   letter-spacing: -0.015em;
   text-transform: none;
+}
+
+.blog-intro h1,
+.blog-intro h2 {
   text-align: left;
 }
 
