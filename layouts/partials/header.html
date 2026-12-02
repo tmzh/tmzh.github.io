@@ -12,7 +12,10 @@
         {{ $active = or $active (eq $page.RelPermalink .URL ) }}
       <a class="link f6 f5-l dib pv1 ph2 {{ if $active }}active{{ end }}" href="{{ .URL }}" title="{{ .Title }}">{{ .Name }}</a>
       {{ end }}
-      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Dark theme</button>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14.5a5.5 5.5 0 0 1-6.8-8.2 5.5 5.5 0 1 0 6.8 8.2z"/></svg>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.25"/><path d="M12 5.25v1.5M12 17.25v1.5M5.25 12h1.5M17.25 12h1.5"/></svg>
+      </button>
       {{ if .Site.Params.socialInHeader }}
       <div class="dib v-mid">
         {{ partial "shared/social-links.html" . }}
