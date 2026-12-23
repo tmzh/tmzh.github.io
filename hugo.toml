@@ -38,13 +38,13 @@ enableEmoji = true
   sharing_image = ''
   twitter = 'tmzh_'
 
-  # Color theme: peach (warm, content-first — matches docs site)
-  theme = 'peach'
-  custom_theme = ''
+  # Blogophonic gray scheme. Hex values are in assets/blogophonic-hex.scss.
+  theme = ''
+  custom_theme = 'blogophonic-hex'
 
-  # Fonts (match docs site: Commissioner body, Fraunces headings)
+  # Commissioner body, Gelasio headings.
   customtextFontFamily = 'Commissioner'
-  customheadingFontFamily = 'Fraunces'
+  customheadingFontFamily = 'Gelasio'
   textFontFamily = 'sans-serif'
   headingFontFamily = 'sans-serif'
 

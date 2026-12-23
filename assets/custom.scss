@@ -2,13 +2,31 @@
    Custom Styles for Hugo Apéro Theme
    ========================================================================== */
 
+@import "chroma-friendly";
+
+@font-face {
+  font-family: 'Gelasio';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/Gelasio-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Gelasio';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/Gelasio-Italic.woff2') format('woff2');
+}
+
 /* -------------------------------------------------------------------------
    Epigraph - Styled blockquote for opening quotes
    ------------------------------------------------------------------------- */
 .epigraph {
   margin: 3rem 0;
   padding: 1.5rem 2rem;
-  border-left: 3px solid var(--border-color, #e5e2d8);
+  border-left: 3px solid var(--border-color, #cccccc);
   font-style: italic;
 }
 
@@ -21,7 +39,7 @@
 .epigraph footer {
   font-style: normal;
   font-size: 0.875rem;
-  color: var(--text-secondary, #555);
+  color: var(--text-secondary, #555555);
 }
 
 .epigraph-author {
@@ -45,14 +63,14 @@
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--text-secondary, #555);
-  border-left: 2px solid var(--accent-color, #b45309);
-  background: var(--bg-subtle, #f5f3ed);
+  border-left: 2px solid var(--accent-color, #357edd);
+  background: var(--bg-subtle, #eeeeee);
 }
 
 .marginalia-indicator {
   display: block;
   font-size: 1rem;
-  color: var(--accent-color, #b45309);
+  color: var(--accent-color, #357edd);
   margin-bottom: 0.25rem;
 }
 
@@ -103,7 +121,7 @@
 }
 
 .d3-container {
-  background: var(--bg-subtle, #f5f3ed);
+  background: var(--bg-subtle, #f0f0f0);
   border-radius: 4px;
   overflow-x: auto;
 }
@@ -132,9 +150,23 @@
    Code blocks - Enhanced readability
    ------------------------------------------------------------------------- */
 .post-body pre,
+.page-body pre,
+.highlight,
+.highlight pre,
+.chroma {
+  background: #f0f0f0;
+  border: 0;
+  border-radius: 0;
+  color: #333333;
+}
+
+.post-body pre,
 .page-body pre {
-  border-radius: 6px;
   padding: 1rem;
+}
+
+.page-main a:not(.link):hover {
+  color: #96ccff;
 }
 
 /* Smooth scrolling for anchor links */
