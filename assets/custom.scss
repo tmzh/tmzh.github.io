@@ -2,6 +2,24 @@
    Custom Styles for Hugo Apéro Theme
    ========================================================================== */
 
+@import "chroma-friendly";
+
+@font-face {
+  font-family: 'Gelasio';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/Gelasio-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Gelasio';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/Gelasio-Italic.woff2') format('woff2');
+}
+
 /* -------------------------------------------------------------------------
    Epigraph - Styled blockquote for opening quotes
    ------------------------------------------------------------------------- */
@@ -132,8 +150,18 @@
    Code blocks - Enhanced readability
    ------------------------------------------------------------------------- */
 .post-body pre,
+.page-body pre,
+.highlight,
+.highlight pre,
+.chroma {
+  background: #f0f0f0;
+  border: 0;
+  border-radius: 0;
+  color: #333333;
+}
+
+.post-body pre,
 .page-body pre {
-  border-radius: 6px;
   padding: 1rem;
 }
 

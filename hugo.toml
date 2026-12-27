@@ -38,13 +38,13 @@ enableEmoji = true
   sharing_image = ''
   twitter = 'tmzh_'
 
-  # Color theme: peach (warm, content-first — matches docs site)
+  # Color theme: peach
   theme = 'peach'
   custom_theme = ''
 
-  # Fonts (match docs site: Commissioner body, Fraunces headings)
+  # Commissioner body, Gelasio headings.
   customtextFontFamily = 'Commissioner'
-  customheadingFontFamily = 'Fraunces'
+  customheadingFontFamily = 'Gelasio'
   textFontFamily = 'sans-serif'
   headingFontFamily = 'sans-serif'
 

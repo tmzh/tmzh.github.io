@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+{{- /* Hugo 0.158 renamed LanguageCode to Language.Locale. */ -}}
+{{- $locale := .Site.Language.Lang -}}
+{{- $minor := int (index (split hugo.Version ".") 1) -}}
+{{- if ge $minor 158 -}}
+  {{- $locale = .Site.Language.Locale -}}
+{{- else -}}
+  {{- $locale = .Site.LanguageCode -}}
+{{- end -}}
+<html lang="{{ $locale }}" dir="ltr">
+    {{- partial "head.html" . -}}
+    <body>
+      <div class="grid-container{{ if .Params.layout }} {{ .Params.layout }}{{ end }}{{ if .IsHome }} home{{ end }}">
+        {{- block "header" . }}{{- partial "header.html" . -}}{{- end }}
+        {{- block "main" . }}{{- end }}
+        {{- block "footer" . }}{{- partial "footer.html" . -}}{{- end }}
+      </div>
+    </body>
+</html>
