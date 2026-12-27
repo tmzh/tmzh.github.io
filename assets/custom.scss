@@ -26,7 +26,7 @@
 .epigraph {
   margin: 3rem 0;
   padding: 1.5rem 2rem;
-  border-left: 3px solid var(--border-color, #cccccc);
+  border-left: 3px solid var(--border-color, #e5e2d8);
   font-style: italic;
 }
 
@@ -39,7 +39,7 @@
 .epigraph footer {
   font-style: normal;
   font-size: 0.875rem;
-  color: var(--text-secondary, #555555);
+  color: var(--text-secondary, #555);
 }
 
 .epigraph-author {
@@ -63,14 +63,14 @@
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--text-secondary, #555);
-  border-left: 2px solid var(--accent-color, #357edd);
-  background: var(--bg-subtle, #eeeeee);
+  border-left: 2px solid var(--accent-color, #b45309);
+  background: var(--bg-subtle, #f5f3ed);
 }
 
 .marginalia-indicator {
   display: block;
   font-size: 1rem;
-  color: var(--accent-color, #357edd);
+  color: var(--accent-color, #b45309);
   margin-bottom: 0.25rem;
 }
 
@@ -121,7 +121,7 @@
 }
 
 .d3-container {
-  background: var(--bg-subtle, #f0f0f0);
+  background: var(--bg-subtle, #f5f3ed);
   border-radius: 4px;
   overflow-x: auto;
 }
@@ -163,10 +163,6 @@
 .post-body pre,
 .page-body pre {
   padding: 1rem;
-}
-
-.page-main a:not(.link):hover {
-  color: #96ccff;
 }
 
 /* Smooth scrolling for anchor links */

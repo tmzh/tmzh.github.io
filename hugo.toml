@@ -38,9 +38,9 @@ enableEmoji = true
   sharing_image = ''
   twitter = 'tmzh_'
 
-  # Blogophonic gray scheme. Hex values are in assets/blogophonic-hex.scss.
-  theme = ''
-  custom_theme = 'blogophonic-hex'
+  # Color theme: peach
+  theme = 'peach'
+  custom_theme = ''
 
   # Commissioner body, Gelasio headings.
   customtextFontFamily = 'Commissioner'
