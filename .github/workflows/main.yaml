@@ -21,6 +21,12 @@ jobs:
           hugo-version: 'latest'
           extended: true
 
+      - name: Setup Dart Sass
+        run: |
+          curl -fsSL -o dart-sass.tar.gz https://github.com/sass/dart-sass/releases/download/1.97.2/dart-sass-1.97.2-linux-x64.tar.gz
+          tar -xzf dart-sass.tar.gz
+          echo "$PWD/dart-sass" >> "$GITHUB_PATH"
+
       - name: Build
         run: hugo --minify
 
