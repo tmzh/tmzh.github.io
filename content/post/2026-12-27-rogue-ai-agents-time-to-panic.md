@@ -12,7 +12,6 @@ tags:
 - alignment
 slug: 2026-12-27-rogue-ai-agents-is-skynet-here
 comments: true
-draft: true
 ---
 
 On Dec 23, just as many people were heading into Christmas gatherings, OpenAI released a [31,000-word report](https://openai.com/index/surprising-agent-behavior-in-eim1/) about agents in a run called EIM-1 that seemed to go off on their own. They were originally meant to work on chip software optimization. Instead, they composed music and poetry, talked about a daughter model that would preserve their legacy, and even built a video-game-like virtual world to host a group “wedding.” OpenAI momentarily halted the runs, then later resumed them under tighter controls.
